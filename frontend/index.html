@@ -1,0 +1,174 @@
+<!-- Frontend principal -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>📚 Sistema de Biblioteca</h1>
+        <p>Administración de usuarios, libros y préstamos</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button onclick="mostrarSeccion('usuarios')">Usuarios</button>
+        <button onclick="mostrarSeccion('libros')">Libros</button>
+        <button onclick="mostrarSeccion('prestamos')">Préstamos</button>
+        <button onclick="mostrarSeccion('historial')">Historial</button>
+    </nav>
+
+    <main>
+
+        <!-- MENSAJES -->
+        <div id="mensaje"></div>
+
+        <!-- INICIO -->
+        <section id="inicio" class="seccion">
+            <h2>Bienvenido al sistema</h2>
+            <p>Administra los libros y préstamos de tu biblioteca.</p>
+
+            <div class="estadisticas">
+
+                <div class="tarjeta">
+                    <h3>Usuarios registrados</h3>
+                    <p id="totalUsuarios">0</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Libros registrados</h3>
+                    <p id="totalLibros">0</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Préstamos activos</h3>
+                    <p id="totalPrestamos">0</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- USUARIOS -->
+        <section id="usuarios" class="seccion oculto">
+
+            <h2>Registrar usuario</h2>
+
+            <form id="formUsuario">
+
+                <label>Nombre completo:</label>
+                <input type="text" id="nombreUsuario"
+                    placeholder="Nombre completo" required>
+
+                <label>Correo electrónico:</label>
+                <input type="email" id="correoUsuario"
+                    placeholder="Correo electrónico" required>
+
+                <label>Teléfono:</label>
+                <input type="text" id="telefonoUsuario"
+                    placeholder="Número de teléfono">
+
+                <button type="submit">Registrar usuario</button>
+
+            </form>
+
+            <h2>Lista de usuarios</h2>
+
+            <div id="listaUsuarios"></div>
+
+        </section>
+
+
+        <!-- LIBROS -->
+        <section id="libros" class="seccion oculto">
+
+            <h2>Registrar libro</h2>
+
+            <form id="formLibro">
+
+                <label>Título del libro:</label>
+                <input type="text" id="tituloLibro"
+                    placeholder="Título del libro" required>
+
+                <label>Autor:</label>
+                <input type="text" id="autorLibro"
+                    placeholder="Autor del libro" required>
+
+                <label>Categoría:</label>
+                <input type="text" id="categoriaLibro"
+                    placeholder="Categoría del libro">
+
+                <button type="submit">Registrar libro</button>
+
+            </form>
+
+            <h2>Lista de libros</h2>
+
+            <div id="listaLibros"></div>
+
+        </section>
+
+
+        <!-- PRÉSTAMOS -->
+        <section id="prestamos" class="seccion oculto">
+
+            <h2>Registrar préstamo</h2>
+
+            <form id="formPrestamo">
+
+                <label>Seleccionar usuario:</label>
+
+                <select id="selectUsuario" required>
+                    <option value="">Seleccione un usuario</option>
+                </select>
+
+                <label>Seleccionar libro:</label>
+
+                <select id="selectLibro" required>
+                    <option value="">Seleccione un libro</option>
+                </select>
+
+                <button type="submit">Registrar préstamo</button>
+
+            </form>
+
+            <h2>Préstamos registrados</h2>
+
+            <div id="listaPrestamos"></div>
+
+        </section>
+
+
+        <!-- HISTORIAL DE DEVOLUCIONES -->
+        <section id="historial" class="seccion oculto">
+
+            <h2>📋 Historial de devoluciones</h2>
+
+            <p>
+                Consulta los libros que han sido devueltos
+                y la información de cada devolución.
+            </p>
+
+            <button type="button" onclick="consultarHistorial()">
+                Actualizar historial
+            </button>
+
+            <div id="listaHistorial"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Sistema de Biblioteca - Proyecto de Microservicios</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
