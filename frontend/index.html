@@ -1,4 +1,3 @@
-<!-- Frontend principal -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,7 +23,6 @@
 
     <main>
 
-        <!-- MENSAJES -->
         <div id="mensaje"></div>
 
         <!-- INICIO -->
@@ -52,11 +50,10 @@
             </div>
         </section>
 
-
         <!-- USUARIOS -->
         <section id="usuarios" class="seccion oculto">
 
-            <h2>Registrar usuario</h2>
+            <h2>👥 Registrar usuario</h2>
 
             <form id="formUsuario">
 
@@ -82,11 +79,10 @@
 
         </section>
 
-
         <!-- LIBROS -->
         <section id="libros" class="seccion oculto">
 
-            <h2>Registrar libro</h2>
+            <h2>📖 Registrar libro</h2>
 
             <form id="formLibro">
 
@@ -106,17 +102,52 @@
 
             </form>
 
-            <h2>Lista de libros</h2>
+            <!-- CATÁLOGO -->
+            <h2>📚 Catálogo de libros</h2>
 
+            <p>Busca libros por título, autor o categoría.</p>
+
+            <!-- BUSCADOR -->
+            <div class="buscador-libros">
+
+                <input
+                    type="text"
+                    id="buscarLibro"
+                    placeholder="🔍 Buscar un libro..."
+                    oninput="filtrarLibros()"
+                >
+
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filtros-libros">
+
+                <button type="button"
+                    onclick="filtrarPorEstado('todos')">
+                    Todos los libros
+                </button>
+
+                <button type="button"
+                    onclick="filtrarPorEstado('disponible')">
+                    Disponibles
+                </button>
+
+                <button type="button"
+                    onclick="filtrarPorEstado('prestado')">
+                    Prestados
+                </button>
+
+            </div>
+
+            <!-- RESULTADOS -->
             <div id="listaLibros"></div>
 
         </section>
 
-
         <!-- PRÉSTAMOS -->
         <section id="prestamos" class="seccion oculto">
 
-            <h2>Registrar préstamo</h2>
+            <h2>📕 Registrar préstamo</h2>
 
             <form id="formPrestamo">
 
@@ -142,8 +173,7 @@
 
         </section>
 
-
-        <!-- HISTORIAL DE DEVOLUCIONES -->
+        <!-- HISTORIAL -->
         <section id="historial" class="seccion oculto">
 
             <h2>📋 Historial de devoluciones</h2>
@@ -162,7 +192,6 @@
         </section>
 
     </main>
-
 
     <footer>
         <p>Sistema de Biblioteca - Proyecto de Microservicios</p>

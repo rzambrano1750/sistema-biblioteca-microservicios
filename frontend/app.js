@@ -1,10 +1,18 @@
-// ==========================================
+ // ==========================================
  // CONFIGURACIÓN DE LOS MICROSERVICIOS
  // ==========================================
 
 const API_USUARIOS = 'http://localhost:3001';
 const API_LIBROS = 'http://localhost:3002';
 const API_PRESTAMOS = 'http://localhost:3003';
+
+
+// ==========================================
+// VARIABLES DEL CATÁLOGO
+// ==========================================
+
+let librosCatalogo = [];
+let filtroEstado = 'todos';
 
 
 // ==========================================
@@ -189,37 +197,130 @@ async function consultarLibros() {
 
         const libros = await solicitarAPI(`${API_LIBROS}/libros`);
 
-        const lista = document.getElementById('listaLibros');
+        // Guardamos todos los libros recibidos.
+        librosCatalogo = libros;
 
-        lista.innerHTML = '';
-
-        if (libros.length === 0) {
-            lista.textContent = 'No hay libros registrados.';
-        }
-
-        libros.forEach(libro => {
-
-            const elemento = document.createElement('div');
-            elemento.className = 'registro';
-
-            const disponibilidad = Number(libro.disponible) === 1;
-
-            elemento.innerHTML = `
-                <h3>${escaparHTML(libro.titulo)}</h3>
-                <p>Autor: ${escaparHTML(libro.autor)}</p>
-                <p>Categoría: ${escaparHTML(libro.categoria || 'Sin categoría')}</p>
-                <p>Disponibilidad:
-                    <strong>${disponibilidad ? 'Disponible' : 'Prestado'}</strong>
-                </p>
-            `;
-
-            lista.appendChild(elemento);
-
-        });
+        // Actualizamos el catálogo aplicando los filtros.
+        filtrarLibros();
 
     } catch (error) {
         mostrarMensaje(error.message, 'error');
     }
+
+}
+
+
+// ==========================================
+// BUSCADOR Y FILTROS DEL CATÁLOGO
+// ==========================================
+
+// Buscar por título, autor o categoría.
+
+function filtrarLibros() {
+
+    const busqueda = document.getElementById('buscarLibro')
+        .value.toLowerCase().trim();
+
+    const librosFiltrados = librosCatalogo.filter(libro => {
+
+        const titulo = String(libro.titulo || '').toLowerCase();
+        const autor = String(libro.autor || '').toLowerCase();
+        const categoria = String(libro.categoria || '').toLowerCase();
+
+        const coincideBusqueda =
+            titulo.includes(busqueda) ||
+            autor.includes(busqueda) ||
+            categoria.includes(busqueda);
+
+        const disponible = Number(libro.disponible) === 1;
+
+        let coincideEstado = true;
+
+        if (filtroEstado === 'disponible') {
+            coincideEstado = disponible;
+        }
+
+        if (filtroEstado === 'prestado') {
+            coincideEstado = !disponible;
+        }
+
+        return coincideBusqueda && coincideEstado;
+
+    });
+
+    mostrarLibros(librosFiltrados);
+
+}
+
+
+// ==========================================
+// FILTRAR POR DISPONIBILIDAD
+// ==========================================
+
+function filtrarPorEstado(estado) {
+
+    filtroEstado = estado;
+
+    filtrarLibros();
+
+}
+
+
+// ==========================================
+// MOSTRAR LIBROS EN EL CATÁLOGO
+// ==========================================
+
+function mostrarLibros(libros) {
+
+    const lista = document.getElementById('listaLibros');
+
+    lista.innerHTML = '';
+
+    if (libros.length === 0) {
+
+        lista.innerHTML = `
+            <div class="sin-resultados">
+                <h3>🔎 No se encontraron libros</h3>
+                <p>Intenta con otro título, autor o categoría.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    libros.forEach(libro => {
+
+        const elemento = document.createElement('div');
+        elemento.className = 'libro-card';
+
+        const disponible = Number(libro.disponible) === 1;
+
+        const estadoHTML = disponible
+            ? '<span class="estado-disponible">✓ Disponible</span>'
+            : '<span class="estado-prestado">✕ Prestado</span>';
+
+        elemento.innerHTML = `
+            <h3>📖 ${escaparHTML(libro.titulo)}</h3>
+
+            <p>
+                <strong>Autor:</strong>
+                ${escaparHTML(libro.autor)}
+            </p>
+
+            <p>
+                <strong>Categoría:</strong>
+                ${escaparHTML(libro.categoria || 'Sin categoría')}
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                ${estadoHTML}
+            </p>
+        `;
+
+        lista.appendChild(elemento);
+
+    });
 
 }
 
@@ -253,6 +354,8 @@ async function prepararPrestamos() {
             selectUsuario.appendChild(opcion);
 
         });
+
+        // Solo mostramos libros disponibles para nuevos préstamos.
 
         libros.forEach(libro => {
 
@@ -403,6 +506,7 @@ async function devolverLibro(id) {
         mostrarMensaje(resultado.mensaje);
 
         // Actualizamos préstamos, libros, historial y estadísticas.
+
         await consultarPrestamos();
         await consultarLibros();
         await prepararPrestamos();
@@ -424,7 +528,6 @@ async function consultarHistorial() {
 
     try {
 
-        // Consultamos el historial en el microservicio de préstamos.
         const historial = await solicitarAPI(
             `${API_PRESTAMOS}/historial`
         );
@@ -433,7 +536,6 @@ async function consultarHistorial() {
 
         lista.innerHTML = '';
 
-        // Comprobamos si existen devoluciones.
         if (historial.length === 0) {
 
             lista.innerHTML = `
@@ -445,7 +547,6 @@ async function consultarHistorial() {
             return;
         }
 
-        // Mostramos cada devolución.
         historial.forEach(devolucion => {
 
             const elemento = document.createElement('div');
@@ -576,4 +677,3 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarPanel();
 
 });
-
