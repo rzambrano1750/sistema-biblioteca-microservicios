@@ -52,15 +52,23 @@ app.post('/libros', (req, res) => {
     }
 });
 
-// Consultar todos los libros disponibles.
+// Consultar todos los libros, disponibles y prestados.
 app.get('/libros', (req, res) => {
-    const libros = db.prepare(`
-        SELECT * FROM libros
-        WHERE disponible = 1
-        ORDER BY id DESC
-    `).all();
 
-    res.json(libros);
+    try {
+        const libros = db.prepare(`
+            SELECT * FROM libros
+            ORDER BY id DESC
+        `).all();
+
+        res.json(libros);
+
+    } catch (error) {
+        res.status(500).json({
+            error: 'Error al consultar los libros'
+        });
+    }
+
 });
 
 // Consultar un libro por su ID.
